@@ -157,7 +157,7 @@ class attributeaggregator extends \SimpleSAML\Auth\ProcessingFilter
                     }
                 }
                 if(empty($this->aaEndpoint)) {
-                    throw new RuntimeException($this->entityId.' does not have a usable AttributeService endpoint in metadata'.
+                    throw new \RuntimeException($this->entityId.' does not have a usable AttributeService endpoint in metadata'.
                     ' with binding '.\SAML2\Constants::BINDING_SOAP);
                 }
             } catch (Exception $e) {
@@ -208,7 +208,7 @@ class attributeaggregator extends \SimpleSAML\Auth\ProcessingFilter
             // verify that we are having all the necessary information
             if (empty($state['Attributes'][$this->attributeId]) ||
                 count($state['Attributes'][$this->attributeId]) > 1) {
-                throw new RuntimeException("Can't attempt attribute query, attribute ".
+                throw new \RuntimeException("Can't attempt attribute query, attribute ".
                     $this->attributeId." is not present or has multiple values");
             }
 
@@ -237,7 +237,7 @@ class attributeaggregator extends \SimpleSAML\Auth\ProcessingFilter
             // verify result
             \SimpleSAML\Logger::debug('Received attribute response: '.var_export($response,true));
             if (!$response->isSuccess()) {
-                throw new RuntimeException('Got a SAML error on attribute query ('.
+                throw new \RuntimeException('Got a SAML error on attribute query ('.
                     $response->getStatus()['Code'].')');
             }
             // merge attributes
